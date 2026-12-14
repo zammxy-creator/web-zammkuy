@@ -1,0 +1,2138 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NGE-HD-IN STUDIO // HD Photo &amp; Video Enhancer</title>
+  <style>
+    /* ==========================================================================
+       NEO-BRUTALISM DARK STREETWEAR THEME
+       Palette: Obsidian #0B0B0E, Crimson Maroon #B91C1C, Cyber Gold #FACC15
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #0B0B0E;
+      --bg-surface: #131319;
+      --bg-elevated: #1B1B24;
+      --accent-maroon: #B91C1C;
+      --accent-maroon-dark: #7F1D1D;
+      --accent-gold: #FACC15;
+      --accent-gold-dim: rgba(250, 204, 21, 0.16);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-hard: #2E2E3A;
+      --shadow-brutal: 4px 4px 0px #000000;
+      --shadow-gold: 4px 4px 0px #FACC15;
+      --shadow-maroon: 4px 4px 0px #B91C1C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-obsidian);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       HEADER BAR
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-surface);
+      border-bottom: 2px solid var(--border-hard);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      background: var(--accent-maroon);
+      border: 2px solid var(--accent-gold);
+      box-shadow: 3px 3px 0px var(--accent-gold);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      background: var(--accent-gold);
+      color: #0B0B0E;
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Neo-Brutalist Buttons */
+    .btn {
+      appearance: none;
+      border: 2px solid var(--border-hard);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 3px 3px 0px #000000;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease, border-color 0.12s ease;
+      user-select: none;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-gold);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--accent-gold);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+
+    .btn-gold {
+      background: var(--accent-gold);
+      color: #0B0B0E;
+      border-color: #0B0B0E;
+      box-shadow: 3px 3px 0px var(--accent-maroon);
+    }
+
+    .btn-gold:hover {
+      background: #FDE047;
+      border-color: #0B0B0E;
+      box-shadow: 4px 4px 0px var(--accent-maroon);
+    }
+
+    .btn-maroon {
+      background: var(--accent-maroon);
+      color: #FFFFFF;
+      border-color: var(--accent-gold);
+      box-shadow: 3px 3px 0px var(--accent-gold);
+    }
+
+    .btn-maroon:hover {
+      background: #DC2626;
+      border-color: var(--accent-gold);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.7rem;
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT GRID
+       ========================================================================== */
+    .studio-layout {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 415px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .studio-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       LEFT: VIEWPORT & BEFORE/AFTER COMPARATOR
+       ========================================================================== */
+    .viewport-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-hard);
+      box-shadow: var(--shadow-brutal);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewport-header {
+      padding: 10px 14px;
+      background: var(--bg-elevated);
+      border-bottom: 2px solid var(--border-hard);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+    }
+
+    .badge-info {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hard);
+      padding: 4px 8px;
+      color: var(--text-muted);
+    }
+
+    .badge-info strong {
+      color: var(--accent-gold);
+    }
+
+    /* Stage Canvas */
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      min-height: 350px;
+      max-height: 68vh;
+      background-color: #070709;
+      background-image:
+        linear-gradient(45deg, #101016 25%, transparent 25%),
+        linear-gradient(-45deg, #101016 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #101016 75%),
+        linear-gradient(-45deg, transparent 75%, #101016 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    @media (max-width: 640px) {
+      .canvas-stage {
+        min-height: 280px;
+        max-height: 55vh;
+      }
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      max-height: 66vh;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    #canvasAfter,
+    #canvasBefore {
+      display: block;
+      max-width: 100%;
+      max-height: 66vh;
+      width: auto;
+      height: auto;
+    }
+
+    .before-overlay {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hud-tag {
+      position: absolute;
+      top: 10px;
+      z-index: 12;
+      padding: 4px 8px;
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .hud-before {
+      left: 10px;
+      background: #0B0B0E;
+      border: 2px solid #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    .hud-after {
+      right: 10px;
+      background: var(--accent-maroon);
+      border: 2px solid var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* Split Line */
+    .split-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: var(--accent-gold);
+      z-index: 15;
+      cursor: ew-resize;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 1px #0B0B0E;
+    }
+
+    .split-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      background: var(--accent-gold);
+      border: 2px solid #0B0B0E;
+      color: #0B0B0E;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: 2px 2px 0px #0B0B0E;
+    }
+
+    /* Footer Controls below Canvas */
+    .viewport-footer {
+      padding: 12px 14px;
+      background: var(--bg-elevated);
+      border-top: 2px solid var(--border-hard);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .split-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    /* Video Controls Bar */
+    .video-controls {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 2px dashed var(--border-hard);
+    }
+
+    .video-controls.visible {
+      display: flex;
+    }
+
+    .video-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .video-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       RIGHT: 4-TAB CONTROL PANEL
+       ========================================================================== */
+    .control-panel {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-hard);
+      box-shadow: var(--shadow-brutal);
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-obsidian);
+      border-bottom: 2px solid var(--border-hard);
+    }
+
+    .tab-trigger {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border-hard);
+      background: transparent;
+      color: var(--text-muted);
+      padding: 12px 4px;
+      font-size: 0.73rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .tab-trigger:last-child {
+      border-right: none;
+    }
+
+    .tab-trigger:hover {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+    }
+
+    .tab-trigger.active {
+      background: var(--accent-maroon);
+      color: var(--accent-gold);
+      box-shadow: inset 0 -3px 0px var(--accent-gold);
+    }
+
+    .tab-content {
+      display: none;
+      padding: 15px;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    .card-block {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-hard);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-hard);
+      padding-bottom: 7px;
+    }
+
+    .card-title {
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .opt-btn {
+      appearance: none;
+      border: 2px solid var(--border-hard);
+      background: var(--bg-obsidian);
+      color: var(--text-muted);
+      padding: 9px 6px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--text-main);
+      color: var(--text-main);
+    }
+
+    .opt-btn.active {
+      background: var(--accent-gold-dim);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      box-shadow: 2px 2px 0px var(--accent-gold);
+    }
+
+    /* Inputs & Sliders */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .field-top span:last-child {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--accent-gold);
+    }
+
+    .input-box,
+    .select-box {
+      width: 100%;
+      background: var(--bg-obsidian);
+      border: 2px solid var(--border-hard);
+      color: var(--text-main);
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .input-box:focus,
+    .select-box:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .swatch-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      width: 30px;
+      height: 30px;
+      border: 2px solid var(--border-hard);
+      cursor: pointer;
+    }
+
+    .swatch-btn.active {
+      border-color: #FFFFFF;
+      box-shadow: 2px 2px 0px var(--accent-gold);
+      transform: translate(-1px, -1px);
+    }
+
+    /* Brutalist Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hard);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 18px;
+      background: var(--accent-gold);
+      border: 2px solid #0B0B0E;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 18px;
+      background: var(--accent-gold);
+      border: 2px solid #0B0B0E;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    /* Info Table in LAINNYA */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+    }
+
+    .spec-table td {
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border-hard);
+    }
+
+    .spec-table td:first-child {
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .spec-table td:last-child {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    /* Non-blocking Toast Banner */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 100;
+      background: var(--bg-obsidian);
+      border: 2px solid var(--accent-gold);
+      box-shadow: 4px 4px 0px var(--accent-maroon);
+      color: var(--text-main);
+      padding: 11px 16px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      transform: translateY(120px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      max-width: calc(100vw - 36px);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="2.5">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">
+            NGE-HD-IN STUDIO
+            <span class="brand-tag" id="activeModeBadge">2K SHARP</span>
+          </div>
+          <p class="brand-desc">LOCAL CANVAS CONVOLUTION UPSCALER // PHOTO &amp; VIDEO</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <input type="file" id="filePicker" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/*" hidden />
+        <button type="button" class="btn btn-gold" id="btnUploadMedia">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Upload Foto / Video
+        </button>
+        <button type="button" class="btn" id="btnUseSample">
+          Gunakan Contoh Gambar
+        </button>
+        <button type="button" class="btn btn-maroon" id="btnDownloadTop">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          UNDUH HASIL HD
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN STUDIO WORKSPACE
+       ======================================================================== -->
+  <main class="studio-layout">
+
+    <!-- LEFT: REAL-TIME CANVAS VIEWPORT -->
+    <section class="viewport-box" aria-label="Pratinjau Hasil HD">
+      <div class="viewport-header">
+        <div class="status-strip">
+          <span class="badge-info">SUMBER: <strong id="infoSourceLabel">CONTOH LOKAL</strong></span>
+          <span class="badge-info">OUTPUT: <strong id="infoDimLabel">1440 &times; 960 PX</strong></span>
+          <span class="badge-info">STATUS: <strong id="infoStatusLabel">SIAP / REAL-TIME</strong></span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCenterSplit">Split 50%</button>
+      </div>
+
+      <div class="canvas-stage" id="canvasStage">
+        <div class="canvas-wrapper" id="canvasWrapper">
+          <!-- Canvas HD (After) -->
+          <canvas id="canvasAfter"></canvas>
+
+          <!-- Canvas Asli (Before) dengan klip horizontal -->
+          <div class="before-overlay" id="beforeOverlay">
+            <canvas id="canvasBefore"></canvas>
+          </div>
+
+          <span class="hud-tag hud-before">BEFORE // ASLI</span>
+          <span class="hud-tag hud-after">AFTER // HD</span>
+
+          <!-- Garis Slider Interaktif -->
+          <div class="split-bar" id="splitBar" role="slider" aria-label="Bandingkan Sebelum dan Sesudah" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+            <div class="split-handle" aria-hidden="true">&harr;</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="viewport-footer">
+        <div class="split-slider-row">
+          <span>ASLI</span>
+          <input type="range" id="splitSlider" min="0" max="100" value="50" aria-label="Persentase perbandingan Before After" />
+          <span style="color: var(--accent-gold);" id="splitValueLabel">50%</span>
+        </div>
+
+        <!-- Kontrol Pemutar & Timeline Khusus Video -->
+        <div class="video-controls" id="videoControlsBar">
+          <div class="video-row">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-gold btn-sm" id="btnVideoToggle">Pause</button>
+              <span class="video-time" id="videoTimeText">00:00 / 00:00</span>
+            </div>
+            <span style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">
+              LIVE CANVAS SHADER AKTIF
+            </span>
+          </div>
+          <input type="range" id="videoSeekSlider" min="0" max="1000" value="0" aria-label="Timeline Video" />
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: 4-TAB WORKSTATION CONTROLS -->
+    <aside class="control-panel" aria-label="Kontrol 4 Fitur Utama">
+      <nav class="tabs-bar" role="tablist">
+        <button type="button" class="tab-trigger active" role="tab" aria-selected="true" data-tab="desain">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="18" height="18"></rect>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="9" y1="21" x2="9" y2="9"></line>
+          </svg>
+          DESAIN
+        </button>
+        <button type="button" class="tab-trigger" role="tab" aria-selected="false" data-tab="editan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+          </svg>
+          EDITAN
+        </button>
+        <button type="button" class="tab-trigger" role="tab" aria-selected="false" data-tab="potret">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 20c1.5-4 4.5-6 7-6s5.5 2 7 6"></path>
+          </svg>
+          POTRET
+        </button>
+        <button type="button" class="tab-trigger" role="tab" aria-selected="false" data-tab="lainnya">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          LAINNYA
+        </button>
+      </nav>
+
+      <!-- ====================================================================
+           TAB 1: DESAIN
+           ==================================================================== -->
+      <div class="tab-content active" id="tab-desain" role="tabpanel">
+        <div class="card-block">
+          <div class="card-head">
+            <span class="card-title">1. Bingkai / Frame Studio</span>
+          </div>
+          <div class="grid-2" id="frameSelector">
+            <button type="button" class="opt-btn active" data-val="none">Tanpa Bingkai</button>
+            <button type="button" class="opt-btn" data-val="street">Street Border</button>
+            <button type="button" class="opt-btn" data-val="hud">Esport Corner HUD</button>
+            <button type="button" class="opt-btn" data-val="poster">Poster Tag</button>
+          </div>
+        </div>
+
+        <div class="card-block">
+          <div class="card-head">
+            <span class="card-title">2. Teks Overlay Custom</span>
+          </div>
+          <div class="field">
+            <input type="text" class="input-box" id="overlayTextInput" maxlength="40" placeholder="Tulis judul / watermark..." />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <div class="field-top"><span>Posisi Teks</span></div>
+              <select class="select-box" id="overlayTextPos">
+                <option value="bottom">Bawah</option>
+                <option value="top">Atas</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="field-top"><span>Warna Teks</span></div>
+              <div class="swatch-group" id="overlayColorGroup">
+                <button type="button" class="swatch-btn active" data-color="#FFFFFF" style="background:#FFFFFF;" title="Putih"></button>
+                <button type="button" class="swatch-btn" data-color="#FACC15" style="background:#FACC15;" title="Emas"></button>
+                <button type="button" class="swatch-btn" data-color="#B91C1C" style="background:#B91C1C;" title="Merah"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-block">
+          <div class="card-head">
+            <span class="card-title">3. Rasio Aspek Output</span>
+          </div>
+          <div class="grid-4" id="aspectSelector">
+            <button type="button" class="opt-btn active" data-val="original">Asli</button>
+            <button type="button" class="opt-btn" data-val="1:1">1:1</button>
+            <button type="button" class="opt-btn" data-val="4:5">4:5</button>
+            <button type="button" class="opt-btn" data-val="16:9">16:9</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           TAB 2: EDITAN
+           ==================================================================== -->
+      <div class="tab-content" id="tab-editan" role="tabpanel">
+        <div class="card-block">
+          <div class="card-head">
+            <span class="card-title">Preset Cepat HD</span>
+            <button type="button" class="btn btn-sm" id="btnResetEdit">Reset</button>
+          </div>
+          <div class="grid-3" id="hdPresetSelector">
+            <button type="button" class="opt-btn" data-val="1080p">HD 1080p</button>
+            <button type="button" class="opt-btn active" data-val="2k">2K Sharp</button>
+            <button type="button" class="opt-btn" data-val="4k">4K Ultra Clarity</button>
+          </div>
+        </div>
+
+        <div class="card-block">
+          <div class="card-head">
+            <span class="card-title">Kontrol Ketajaman &amp; Warna</span>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <span>Ketajaman / Unsharp Mask</span>
+              <span id="valSharpen">50%</span>
+            </div>
+            <input type="range" id="rngSharpen" min="0" max="100" value="50" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <span>Kecerahan (Brightness)</span>
+              <span id="valBrightness">103%</span>
+            </div>
+            <input type="range" id="rngBrightness" min="60" max="150" value="103" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <span>Kontras (Contrast)</span>
+              <span id="valContrast">112%</span>
+            </div>
+            <input type="range" id="rngContrast" min="60" max="165" value="112" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <span>Saturasi (Saturation)</span>
+              <span id="valSaturation">112%</span>
+            </div>
+            <input type="range" id="rngSaturation" min="0" max="180" value="112" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <span>Vignette</span>
+              <span id="valVignette">15%</span>
+            </div>
+            <input type="range" id="rngVignette" min="0" max="85" value="15" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           TAB 3: POTRET
+           ==================================================================== -->
+      <div class="tab-content" id="tab-potret" role="tabpanel">
+        <div class="card-block">
+          <div class="card-head">
+            <span class="card-title">Preset Khusus Potret</span>
+          </div>
+          <div class="grid-2" id="portraitSelector">
+            <button type="button" class="opt-btn active" data-val="normal">Normal</button>
+            <button type="button" class="opt-btn" data-val="smooth">Smooth Skin</button>
+            <button type="button" class="opt-btn" data-val="brighten">Brighten Face</button>
+            <button type="button" class="opt-btn" data-val="pop">Pop Subject</button>
+            <button type="button" class="opt-btn" data-val="warm" style="grid-column: span 2;">Warm Cinema</button>
+          </div>
+        </div>
+
+        <div class="card-block">
+          <div class="card-head">
+            <span class="card-title">Intensitas Efek Potret</span>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <span>Kekuatan Efek</span>
+              <span id="valPortraitIntensity">65%</span>
+            </div>
+            <input type="range" id="rngPortraitIntensity" min="0" max="100" value="65" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           TAB 4: LAINNYA
+           ==================================================================== -->
+      <div class="tab-content" id="tab-lainnya" role="tabpanel">
+        <div class="card-block">
+          <div class="card-head">
+            <span class="card-title">Pengaturan Ekspor</span>
+          </div>
+
+          <div class="field">
+            <div class="field-top"><span>Resolusi Skala Output</span></div>
+            <div class="grid-3" id="scaleSelector">
+              <button type="button" class="opt-btn" data-val="1">1x Asli</button>
+              <button type="button" class="opt-btn active" data-val="1.5">1.5x HD</button>
+              <button type="button" class="opt-btn" data-val="2">2x Ultra HD</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-top"><span>Format File Foto</span></div>
+            <div class="grid-2" id="formatSelector">
+              <button type="button" class="opt-btn active" data-val="image/png">PNG Lossless</button>
+              <button type="button" class="opt-btn" data-val="image/jpeg">JPG High Quality</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-maroon" id="btnDownloadPanel" style="width: 100%;">
+            UNDUH HASIL HD SEKARANG
+          </button>
+        </div>
+
+        <div class="card-block">
+          <div class="card-head">
+            <span class="card-title">Info Media Aktif</span>
+          </div>
+          <table class="spec-table">
+            <tr>
+              <td>Tipe Media</td>
+              <td id="specType">Contoh Grafis Lokal</td>
+            </tr>
+            <tr>
+              <td>Dimensi Sumber</td>
+              <td id="specSrcDim">960 &times; 640 px</td>
+            </tr>
+            <tr>
+              <td>Dimensi Output HD</td>
+              <td id="specOutDim">1440 &times; 960 px</td>
+            </tr>
+            <tr>
+              <td>Status Engine</td>
+              <td id="specStatus">Canvas Clean (No CORS)</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="card-block">
+          <div class="card-head">
+            <span class="card-title">Manajemen Sesi</span>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="btn" id="btnResetAll">Reset Semua Pengaturan</button>
+            <button type="button" class="btn" id="btnClearMedia" style="border-color: var(--accent-maroon); color: #FCA5A5;">Hapus Media</button>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Hidden video source element (NO crossOrigin attribute to prevent blob CORS issues) -->
+  <video id="videoSource" playsinline muted loop style="display: none;"></video>
+
+  <!-- Toast Banner -->
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. STATE APLIKASI TERPUSAT
+         ====================================================================== */
+      const appState = {
+        mediaKind: "sample", // 'sample' | 'image' | 'video'
+        fileLabel: "Contoh Grafis Lokal",
+        splitPos: 50,
+
+        // Tab DESAIN
+        frame: "none",         // 'none' | 'street' | 'hud' | 'poster'
+        overlayText: "",
+        overlayPos: "bottom",  // 'bottom' | 'top'
+        overlayColor: "#FFFFFF",
+        aspect: "original",    // 'original' | '1:1' | '4:5' | '16:9'
+
+        // Tab EDITAN
+        presetTag: "2K SHARP",
+        sharpen: 50,
+        brightness: 103,
+        contrast: 112,
+        saturation: 112,
+        vignette: 15,
+
+        // Tab POTRET
+        portraitMode: "normal", // 'normal' | 'smooth' | 'brighten' | 'pop' | 'warm'
+        portraitIntensity: 65,
+
+        // Tab LAINNYA
+        scaleFactor: 1.5,
+        exportFormat: "image/png",
+        isRecordingVideo: false
+      };
+
+      /* ======================================================================
+         2. ELEMEN DOM & KONTEKS CANVAS (100% BEBAS TAINTED CANVAS)
+         ====================================================================== */
+      const canvasAfter = document.getElementById("canvasAfter");
+      const ctxAfter = canvasAfter.getContext("2d", { willReadFrequently: true });
+      const canvasBefore = document.getElementById("canvasBefore");
+      const ctxBefore = canvasBefore.getContext("2d");
+
+      // Offscreen sample canvas
+      const sampleCanvas = document.createElement("canvas");
+      const sampleCtx = sampleCanvas.getContext("2d");
+
+      const localImage = new Image();
+      const videoEl = document.getElementById("videoSource");
+      let currentBlobUrl = null;
+      let rafId = null;
+      let isSeekingVideo = false;
+      let toastTimeout = null;
+
+      /* ======================================================================
+         3. TOAST NOTIFICATION
+         ====================================================================== */
+      function notify(msg) {
+        try {
+          const box = document.getElementById("toastBox");
+          box.textContent = msg;
+          box.classList.add("show");
+          clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => {
+            box.classList.remove("show");
+          }, 3000);
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+
+      /* ======================================================================
+         4. GENERATOR CONTOH GAMBAR LOKAL (TANPA URL EKSTERNAL)
+         ====================================================================== */
+      function buildLocalSampleGraphic() {
+        const w = 960;
+        const h = 640;
+        sampleCanvas.width = w;
+        sampleCanvas.height = h;
+        const c = sampleCtx;
+
+        // Background gelap berlapis
+        const bg = c.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, "#101018");
+        bg.addColorStop(0.5, "#240B12");
+        bg.addColorStop(1, "#0B0B0E");
+        c.fillStyle = bg;
+        c.fillRect(0, 0, w, h);
+
+        // Grid neo-brutalist
+        c.strokeStyle = "rgba(255,255,255,0.07)";
+        c.lineWidth = 1;
+        for (let x = 0; x <= w; x += 48) {
+          c.beginPath();
+          c.moveTo(x, 0);
+          c.lineTo(x, h);
+          c.stroke();
+        }
+        for (let y = 0; y <= h; y += 48) {
+          c.beginPath();
+          c.moveTo(0, y);
+          c.lineTo(w, y);
+          c.stroke();
+        }
+
+        // Lingkaran matahari/halo emas di tengah
+        const sun = c.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.45, 250);
+        sun.addColorStop(0, "rgba(250, 204, 21, 0.55)");
+        sun.addColorStop(0.5, "rgba(185, 28, 28, 0.25)");
+        sun.addColorStop(1, "rgba(11, 11, 14, 0)");
+        c.fillStyle = sun;
+        c.fillRect(0, 0, w, h);
+
+        // Subjek ilustrasi streetwear / karakter cyber di tengah
+        // Bahu / Jaket
+        c.fillStyle = "#181822";
+        c.beginPath();
+        c.moveTo(w * 0.25, h);
+        c.lineTo(w * 0.34, h * 0.65);
+        c.lineTo(w * 0.66, h * 0.65);
+        c.lineTo(w * 0.75, h);
+        c.closePath();
+        c.fill();
+        c.strokeStyle = "#FACC15";
+        c.lineWidth = 3;
+        c.stroke();
+
+        // Garis aksen jaket merah
+        c.fillStyle = "#B91C1C";
+        c.fillRect(w * 0.47, h * 0.65, w * 0.06, h * 0.35);
+
+        // Leher & Kepala
+        c.fillStyle = "#D69E7E";
+        c.fillRect(w * 0.46, h * 0.52, w * 0.08, h * 0.14);
+
+        const skinGrad = c.createLinearGradient(w * 0.4, h * 0.28, w * 0.6, h * 0.54);
+        skinGrad.addColorStop(0, "#F3C7A8");
+        skinGrad.addColorStop(1, "#C98A68");
+        c.fillStyle = skinGrad;
+        c.beginPath();
+        c.arc(w * 0.5, h * 0.40, 88, 0, Math.PI * 2);
+        c.fill();
+
+        // Topi / Helmet Streetwear
+        c.fillStyle = "#0F1016";
+        c.beginPath();
+        c.arc(w * 0.5, h * 0.36, 94, Math.PI, Math.PI * 2);
+        c.fill();
+        c.fillStyle = "#B91C1C";
+        c.fillRect(w * 0.39, h * 0.33, 210, 16);
+
+        // Kacamata Visor Reflektif
+        const visor = c.createLinearGradient(w * 0.41, h * 0.38, w * 0.59, h * 0.43);
+        visor.addColorStop(0, "#FACC15");
+        visor.addColorStop(0.5, "#EF4444");
+        visor.addColorStop(1, "#38BDF8");
+        c.fillStyle = visor;
+        c.fillRect(w * 0.415, h * 0.38, 164, 30);
+        c.strokeStyle = "#0B0B0E";
+        c.lineWidth = 4;
+        c.strokeRect(w * 0.415, h * 0.38, 164, 30);
+
+        // Tipografi sampel untuk menguji ketajaman tepi
+        c.fillStyle = "#FFFFFF";
+        c.font = "900 18px system-ui, sans-serif";
+        c.fillText("RAW SAMPLE // SOFT SOURCE 720P", 32, 42);
+        c.fillStyle = "#FACC15";
+        c.font = "700 13px ui-monospace, monospace";
+        c.fillText("GESER SLIDER TENGAH UNTUK CEK KETAJAMAN UNSHARP MASK", 32, 66);
+
+        // Buat sumber agak soft (blur tipis) agar efek sharpening Before vs After langsung terlihat
+        const temp = document.createElement("canvas");
+        temp.width = w;
+        temp.height = h;
+        const tCtx = temp.getContext("2d");
+        tCtx.filter = "blur(0.85px) contrast(93%) saturate(90%)";
+        tCtx.drawImage(sampleCanvas, 0, 0);
+        tCtx.filter = "none";
+
+        c.clearRect(0, 0, w, h);
+        c.drawImage(temp, 0, 0);
+      }
+
+      /* ======================================================================
+         5. KALKULASI DIMENSI & CROP RASIO ASPEK
+         ====================================================================== */
+      function computeDimensions(srcW, srcH, isVideoFrame) {
+        let ratio = srcW / srcH;
+        if (appState.aspect === "1:1") ratio = 1;
+        else if (appState.aspect === "4:5") ratio = 4 / 5;
+        else if (appState.aspect === "16:9") ratio = 16 / 9;
+
+        let cropW = srcW;
+        let cropH = srcH;
+        const currentRatio = srcW / srcH;
+
+        if (currentRatio > ratio) {
+          cropW = Math.round(srcH * ratio);
+        } else if (currentRatio < ratio) {
+          cropH = Math.round(srcW / ratio);
+        }
+
+        const cropX = Math.floor((srcW - cropW) / 2);
+        const cropY = Math.floor((srcH - cropH) / 2);
+
+        // Untuk video live, batasi ukuran kanvas agar tetap halus di mobile & desktop
+        const scale = isVideoFrame ? Math.min(appState.scaleFactor, 1.1) : appState.scaleFactor;
+        const maxDim = isVideoFrame ? 960 : 2560;
+
+        let outW = Math.round(cropW * scale);
+        let outH = Math.round(cropH * scale);
+
+        if (Math.max(outW, outH) > maxDim) {
+          const factor = maxDim / Math.max(outW, outH);
+          outW = Math.round(outW * factor);
+          outH = Math.round(outH * factor);
+        }
+
+        return {
+          srcW,
+          srcH,
+          cropX,
+          cropY,
+          cropW,
+          cropH,
+          outW: Math.max(16, outW),
+          outH: Math.max(16, outH)
+        };
+      }
+
+      /* ======================================================================
+         6. ALGORITMA SHARPEN KONVOLUSI NYATA (UNSHARP / LAPLACIAN 3x3)
+         ====================================================================== */
+      function applyRealConvolutionSharpen(ctx, width, height, sharpenPct) {
+        if (sharpenPct <= 0) return;
+
+        const strength = (sharpenPct / 100) * 1.4;
+        const imgData = ctx.getImageData(0, 0, width, height);
+        const src = imgData.data;
+        const outData = ctx.createImageData(width, height);
+        const dst = outData.data;
+
+        const rowStride = width * 4;
+        const centerFactor = 1 + 4 * strength;
+
+        // Salin baris paling atas & paling bawah
+        for (let i = 0; i < rowStride; i++) {
+          dst[i] = src[i];
+          const lastRowIdx = (height - 1) * rowStride + i;
+          dst[lastRowIdx] = src[lastRowIdx];
+        }
+
+        for (let y = 1; y < height - 1; y++) {
+          const rowStart = y * rowStride;
+
+          // Piksel tepi kiri & kanan
+          dst[rowStart] = src[rowStart];
+          dst[rowStart + 1] = src[rowStart + 1];
+          dst[rowStart + 2] = src[rowStart + 2];
+          dst[rowStart + 3] = src[rowStart + 3];
+
+          const rightEnd = rowStart + (width - 1) * 4;
+          dst[rightEnd] = src[rightEnd];
+          dst[rightEnd + 1] = src[rightEnd + 1];
+          dst[rightEnd + 2] = src[rightEnd + 2];
+          dst[rightEnd + 3] = src[rightEnd + 3];
+
+          for (let x = 1; x < width - 1; x++) {
+            const p = rowStart + x * 4;
+            const pTop = p - rowStride;
+            const pBot = p + rowStride;
+            const pLeft = p - 4;
+            const pRight = p + 4;
+
+            for (let ch = 0; ch < 3; ch++) {
+              const v =
+                src[p + ch] * centerFactor -
+                (src[pTop + ch] + src[pBot + ch] + src[pLeft + ch] + src[pRight + ch]) * strength;
+              dst[p + ch] = v < 0 ? 0 : v > 255 ? 255 : v;
+            }
+            dst[p + 3] = src[p + 3];
+          }
+        }
+
+        ctx.putImageData(outData, 0, 0);
+      }
+
+      /* ======================================================================
+         7. OVERLAY EFEK POTRET, VIGNETTE, FRAME DESAIN & TEKS
+         ====================================================================== */
+      function drawOverlays(ctx, w, h) {
+        const pInt = appState.portraitIntensity / 100;
+
+        // Efek Potret: Brighten Face (cahaya lembut di area tengah)
+        if (appState.portraitMode === "brighten" && pInt > 0) {
+          const glow = ctx.createRadialGradient(w * 0.5, h * 0.44, w * 0.04, w * 0.5, h * 0.44, w * 0.46);
+          glow.addColorStop(0, `rgba(255, 245, 225, ${(0.28 * pInt).toFixed(3)})`);
+          glow.addColorStop(1, "rgba(255, 245, 225, 0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        // Vignette + Pop Subject
+        let vigTotal = appState.vignette;
+        if (appState.portraitMode === "pop") {
+          vigTotal = Math.min(92, vigTotal + 32 * pInt);
+        }
+
+        if (vigTotal > 0) {
+          const alpha = (vigTotal / 100) * 0.75;
+          const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.25, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+          vig.addColorStop(0, "rgba(0,0,0,0)");
+          vig.addColorStop(1, `rgba(8, 8, 12, ${alpha.toFixed(3)})`);
+          ctx.fillStyle = vig;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        // Bingkai / Frame (Tab DESAIN)
+        const margin = Math.max(12, Math.round(Math.min(w, h) * 0.025));
+        if (appState.frame === "street") {
+          ctx.save();
+          ctx.strokeStyle = "#FACC15";
+          ctx.lineWidth = Math.max(4, Math.round(w * 0.006));
+          ctx.strokeRect(margin, margin, w - margin * 2, h - margin * 2);
+
+          ctx.strokeStyle = "#B91C1C";
+          ctx.lineWidth = Math.max(3, Math.round(w * 0.004));
+          ctx.strokeRect(margin + 8, margin + 8, w - (margin + 8) * 2, h - (margin + 8) * 2);
+          ctx.restore();
+        } else if (appState.frame === "hud") {
+          ctx.save();
+          const arm = Math.round(Math.min(w, h) * 0.12);
+          ctx.strokeStyle = "#FACC15";
+          ctx.lineWidth = Math.max(4, Math.round(w * 0.006));
+          ctx.beginPath();
+          // Top-Left
+          ctx.moveTo(margin, margin + arm);
+          ctx.lineTo(margin, margin);
+          ctx.lineTo(margin + arm, margin);
+          // Top-Right
+          ctx.moveTo(w - margin - arm, margin);
+          ctx.lineTo(w - margin, margin);
+          ctx.lineTo(w - margin, margin + arm);
+          // Bottom-Left
+          ctx.moveTo(margin, h - margin - arm);
+          ctx.lineTo(margin, h - margin);
+          ctx.lineTo(margin + arm, h - margin);
+          // Bottom-Right
+          ctx.moveTo(w - margin - arm, h - margin);
+          ctx.lineTo(w - margin, h - margin);
+          ctx.lineTo(w - margin, h - margin - arm);
+          ctx.stroke();
+
+          ctx.fillStyle = "#B91C1C";
+          ctx.fillRect(margin, margin, 12, 12);
+          ctx.fillRect(w - margin - 12, margin, 12, 12);
+          ctx.fillRect(margin, h - margin - 12, 12, 12);
+          ctx.fillRect(w - margin - 12, h - margin - 12, 12, 12);
+          ctx.restore();
+        } else if (appState.frame === "poster") {
+          ctx.save();
+          const stripH = Math.max(28, Math.round(h * 0.058));
+          ctx.fillStyle = "#0B0B0E";
+          ctx.fillRect(0, 0, w, stripH);
+          ctx.fillRect(0, h - stripH, w, stripH);
+
+          ctx.fillStyle = "#B91C1C";
+          ctx.fillRect(0, stripH - 3, w, 3);
+          ctx.fillRect(0, h - stripH, w, 3);
+
+          const fSize = Math.max(11, Math.round(stripH * 0.44));
+          ctx.font = `900 ${fSize}px ui-monospace, monospace`;
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#FACC15";
+          ctx.textAlign = "left";
+          ctx.fillText("NGE-HD-IN // MASTER EDITION", 14, stripH * 0.5);
+          ctx.textAlign = "right";
+          ctx.fillText(`${w}x${h} HD`, w - 14, h - stripH * 0.5);
+          ctx.restore();
+        }
+
+        // Teks Overlay Custom (Tab DESAIN)
+        const txt = appState.overlayText.trim();
+        if (txt.length > 0) {
+          ctx.save();
+          const fontSize = Math.max(18, Math.round(w * 0.036));
+          ctx.font = `900 ${fontSize}px system-ui, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+
+          const posterOffset = appState.frame === "poster" ? Math.round(h * 0.06) : 0;
+          const yCoord =
+            appState.overlayPos === "top"
+              ? margin + fontSize * 0.95 + posterOffset
+              : h - margin - fontSize * 0.95 - posterOffset;
+
+          ctx.lineJoin = "miter";
+          ctx.lineWidth = Math.max(4, Math.round(fontSize * 0.18));
+          ctx.strokeStyle = "#0B0B0E";
+          ctx.strokeText(txt, w * 0.5, yCoord);
+
+          ctx.fillStyle = appState.overlayColor;
+          ctx.fillText(txt, w * 0.5, yCoord);
+          ctx.restore();
+        }
+      }
+
+      /* ======================================================================
+         8. RENDER PIPELINE UTAMA
+         ====================================================================== */
+      function renderCanvas() {
+        try {
+          let source = sampleCanvas;
+          let sW = sampleCanvas.width;
+          let sH = sampleCanvas.height;
+          const isVideo = appState.mediaKind === "video";
+
+          if (appState.mediaKind === "image" && localImage.complete && localImage.naturalWidth > 0) {
+            source = localImage;
+            sW = localImage.naturalWidth;
+            sH = localImage.naturalHeight;
+          } else if (isVideo && videoEl.readyState >= 2 && videoEl.videoWidth > 0) {
+            source = videoEl;
+            sW = videoEl.videoWidth;
+            sH = videoEl.videoHeight;
+          }
+
+          const dims = computeDimensions(sW, sH, isVideo);
+
+          if (canvasAfter.width !== dims.outW || canvasAfter.height !== dims.outH) {
+            canvasAfter.width = dims.outW;
+            canvasAfter.height = dims.outH;
+            canvasBefore.width = dims.outW;
+            canvasBefore.height = dims.outH;
+          }
+
+          // Update Info UI
+          const dimText = `${dims.outW} \u00D7 ${dims.outH} PX`;
+          document.getElementById("infoDimLabel").textContent = dimText;
+          document.getElementById("specSrcDim").textContent = `${dims.srcW} \u00D7 ${dims.srcH} px`;
+          document.getElementById("specOutDim").textContent = dimText;
+
+          // 1. Gambar BEFORE (Asli)
+          ctxBefore.clearRect(0, 0, dims.outW, dims.outH);
+          ctxBefore.drawImage(
+            source,
+            dims.cropX,
+            dims.cropY,
+            dims.cropW,
+            dims.cropH,
+            0,
+            0,
+            dims.outW,
+            dims.outH
+          );
+
+          // 2. Hitung parameter warna + Potret
+          let bright = appState.brightness;
+          let contr = appState.contrast;
+          let satur = appState.saturation;
+          let sepia = 0;
+          let blurPx = 0;
+          let sharpAmt = appState.sharpen;
+          const pInt = appState.portraitIntensity / 100;
+
+          if (appState.portraitMode === "smooth") {
+            blurPx = 1.3 * pInt;
+            bright += 4 * pInt;
+          } else if (appState.portraitMode === "brighten") {
+            bright += 12 * pInt;
+            contr += 4 * pInt;
+          } else if (appState.portraitMode === "pop") {
+            contr += 18 * pInt;
+            satur += 14 * pInt;
+            sharpAmt = Math.min(100, sharpAmt + 22 * pInt);
+          } else if (appState.portraitMode === "warm") {
+            sepia = 24 * pInt;
+            satur += 14 * pInt;
+            contr += 8 * pInt;
+          }
+
+          // 3. Gambar AFTER (HD)
+          ctxAfter.save();
+          ctxAfter.clearRect(0, 0, dims.outW, dims.outH);
+          ctxAfter.filter = [
+            `brightness(${Math.round(bright)}%)`,
+            `contrast(${Math.round(contr)}%)`,
+            `saturate(${Math.round(satur)}%)`,
+            sepia > 0 ? `sepia(${Math.round(sepia)}%)` : "",
+            blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : ""
+          ]
+            .filter(Boolean)
+            .join(" ");
+
+          ctxAfter.drawImage(
+            source,
+            dims.cropX,
+            dims.cropY,
+            dims.cropW,
+            dims.cropH,
+            0,
+            0,
+            dims.outW,
+            dims.outH
+          );
+          ctxAfter.filter = "none";
+
+          // 4. Jalankan Konvolusi Sharpening Nyata
+          const effectiveSharp = isVideo ? Math.min(sharpAmt, 55) : sharpAmt;
+          applyRealConvolutionSharpen(ctxAfter, dims.outW, dims.outH, effectiveSharp);
+
+          // 5. Jalankan Overlay Desain & Pencahayaan
+          drawOverlays(ctxAfter, dims.outW, dims.outH);
+          ctxAfter.restore();
+
+          applySplitMask();
+        } catch (err) {
+          console.error("Render error:", err);
+        }
+      }
+
+      /* ======================================================================
+         9. VIDEO LOOP & TIMELINE SEEK
+         ====================================================================== */
+      function stopVideoRender() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function startVideoRender() {
+        stopVideoRender();
+        function loop() {
+          if (appState.mediaKind !== "video") return;
+          renderCanvas();
+          syncVideoTimelineUI();
+          rafId = requestAnimationFrame(loop);
+        }
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function fmtTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "00:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function syncVideoTimelineUI() {
+        const dur = videoEl.duration;
+        const cur = videoEl.currentTime;
+        document.getElementById("videoTimeText").textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+        if (!isSeekingVideo && Number.isFinite(dur) && dur > 0) {
+          document.getElementById("videoSeekSlider").value = String(Math.round((cur / dur) * 1000));
+        }
+      }
+
+      document.getElementById("btnVideoToggle").addEventListener("click", () => {
+        if (appState.mediaKind !== "video") return;
+        const btn = document.getElementById("btnVideoToggle");
+        if (videoEl.paused) {
+          videoEl.play().catch(() => {});
+          btn.textContent = "Pause";
+        } else {
+          videoEl.pause();
+          btn.textContent = "Play";
+        }
+      });
+
+      const videoSeekSlider = document.getElementById("videoSeekSlider");
+      videoSeekSlider.addEventListener("input", () => {
+        isSeekingVideo = true;
+        if (Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
+          videoEl.currentTime = (Number(videoSeekSlider.value) / 1000) * videoEl.duration;
+          renderCanvas();
+          syncVideoTimelineUI();
+        }
+      });
+      videoSeekSlider.addEventListener("change", () => {
+        isSeekingVideo = false;
+      });
+
+      /* ======================================================================
+         10. PERBANDINGAN BEFORE / AFTER INTERAKTIF
+         ====================================================================== */
+      function setSplit(val) {
+        const clamped = Math.max(0, Math.min(100, Math.round(val)));
+        appState.splitPos = clamped;
+        document.getElementById("splitSlider").value = String(clamped);
+        document.getElementById("splitValueLabel").textContent = `${clamped}%`;
+        const bar = document.getElementById("splitBar");
+        bar.style.left = `${clamped}%`;
+        bar.setAttribute("aria-valuenow", String(clamped));
+        applySplitMask();
+      }
+
+      function applySplitMask() {
+        const overlay = document.getElementById("beforeOverlay");
+        overlay.style.clipPath = `inset(0 ${100 - appState.splitPos}% 0 0)`;
+      }
+
+      document.getElementById("splitSlider").addEventListener("input", (e) => {
+        setSplit(Number(e.target.value));
+      });
+
+      document.getElementById("btnCenterSplit").addEventListener("click", () => {
+        setSplit(50);
+      });
+
+      const canvasWrapper = document.getElementById("canvasWrapper");
+      let draggingSplit = false;
+
+      function handlePointerSplit(clientX) {
+        const rect = canvasWrapper.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        setSplit(pct);
+      }
+
+      canvasWrapper.addEventListener("mousedown", (e) => {
+        draggingSplit = true;
+        handlePointerSplit(e.clientX);
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (draggingSplit) handlePointerSplit(e.clientX);
+      });
+      window.addEventListener("mouseup", () => {
+        draggingSplit = false;
+      });
+
+      canvasWrapper.addEventListener(
+        "touchstart",
+        (e) => {
+          if (e.touches && e.touches.length > 0) {
+            draggingSplit = true;
+            handlePointerSplit(e.touches[0].clientX);
+          }
+        },
+        { passive: true }
+      );
+      window.addEventListener(
+        "touchmove",
+        (e) => {
+          if (draggingSplit && e.touches && e.touches.length > 0) {
+            handlePointerSplit(e.touches[0].clientX);
+          }
+        },
+        { passive: true }
+      );
+      window.addEventListener("touchend", () => {
+        draggingSplit = false;
+      });
+
+      /* ======================================================================
+         11. UPLOAD FOTO & VIDEO LOKAL (BEBAS CORS / TAINTED CANVAS)
+         ====================================================================== */
+      const filePicker = document.getElementById("filePicker");
+      document.getElementById("btnUploadMedia").addEventListener("click", () => {
+        filePicker.click();
+      });
+
+      filePicker.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        try {
+          if (currentBlobUrl) {
+            URL.revokeObjectURL(currentBlobUrl);
+            currentBlobUrl = null;
+          }
+
+          const blobUrl = URL.createObjectURL(file);
+          currentBlobUrl = blobUrl;
+
+          if (file.type.startsWith("image/")) {
+            stopVideoRender();
+            videoEl.pause();
+            document.getElementById("videoControlsBar").classList.remove("visible");
+
+            // PENTING: Jangan pasang crossOrigin="anonymous" pada blob URL lokal
+            localImage.onload = () => {
+              appState.mediaKind = "image";
+              appState.fileLabel = file.name;
+              document.getElementById("infoSourceLabel").textContent = `FOTO (${file.name.slice(0, 16)})`;
+              document.getElementById("specType").textContent = `Foto (${file.type || "image"})`;
+              renderCanvas();
+              notify("Foto dimuat! Ketajaman HD langsung aktif.");
+            };
+            localImage.onerror = () => {
+              notify("Gagal membaca file foto. Gunakan JPG, PNG, atau WEBP.");
+            };
+            localImage.src = blobUrl;
+          } else if (file.type.startsWith("video/")) {
+            videoEl.src = blobUrl;
+            videoEl.onloadeddata = () => {
+              appState.mediaKind = "video";
+              appState.fileLabel = file.name;
+              document.getElementById("infoSourceLabel").textContent = `VIDEO (${file.name.slice(0, 16)})`;
+              document.getElementById("specType").textContent = `Video (${file.type || "video"})`;
+              document.getElementById("videoControlsBar").classList.add("visible");
+              document.getElementById("btnVideoToggle").textContent = "Pause";
+              videoEl.play().catch(() => {});
+              startVideoRender();
+              notify("Video dimuat! HD real-time berjalan di canvas.");
+            };
+            videoEl.onerror = () => {
+              notify("Format video tidak didukung browser ini.");
+            };
+          } else {
+            notify("Format file tidak dikenali. Pilih foto atau video.");
+          }
+        } catch (err) {
+          console.error("File load error:", err);
+          notify("Terjadi kendala saat membuka file.");
+        } finally {
+          filePicker.value = "";
+        }
+      });
+
+      function loadSampleMode() {
+        stopVideoRender();
+        videoEl.pause();
+        document.getElementById("videoControlsBar").classList.remove("visible");
+        appState.mediaKind = "sample";
+        appState.fileLabel = "Contoh Grafis Lokal";
+        buildLocalSampleGraphic();
+        document.getElementById("infoSourceLabel").textContent = "CONTOH LOKAL";
+        document.getElementById("specType").textContent = "Contoh Grafis Lokal";
+        renderCanvas();
+        notify("Contoh gambar lokal dimuat ke kanvas.");
+      }
+
+      document.getElementById("btnUseSample").addEventListener("click", loadSampleMode);
+
+      /* ======================================================================
+         12. KONTROL TAB & SEMUA FITUR PANEL KANAN
+         ====================================================================== */
+      const tabTriggers = document.querySelectorAll(".tab-trigger");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      tabTriggers.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          tabTriggers.forEach((t) => {
+            const active = t === btn;
+            t.classList.toggle("active", active);
+            t.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          tabContents.forEach((c) => {
+            c.classList.toggle("active", c.id === `tab-${target}`);
+          });
+        });
+      });
+
+      function markActiveButton(containerId, val) {
+        const wrap = document.getElementById(containerId);
+        if (!wrap) return;
+        wrap.querySelectorAll(".opt-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.val === String(val));
+        });
+      }
+
+      // --- TAB DESAIN ---
+      document.getElementById("frameSelector").addEventListener("click", (e) => {
+        const btn = e.target.closest(".opt-btn");
+        if (!btn) return;
+        appState.frame = btn.dataset.val;
+        markActiveButton("frameSelector", appState.frame);
+        renderCanvas();
+      });
+
+      document.getElementById("overlayTextInput").addEventListener("input", (e) => {
+        appState.overlayText = e.target.value;
+        renderCanvas();
+      });
+
+      document.getElementById("overlayTextPos").addEventListener("change", (e) => {
+        appState.overlayPos = e.target.value;
+        renderCanvas();
+      });
+
+      document.getElementById("overlayColorGroup").addEventListener("click", (e) => {
+        const sw = e.target.closest(".swatch-btn");
+        if (!sw) return;
+        appState.overlayColor = sw.dataset.color;
+        document.querySelectorAll(".swatch-btn").forEach((s) => s.classList.remove("active"));
+        sw.classList.add("active");
+        renderCanvas();
+      });
+
+      document.getElementById("aspectSelector").addEventListener("click", (e) => {
+        const btn = e.target.closest(".opt-btn");
+        if (!btn) return;
+        appState.aspect = btn.dataset.val;
+        markActiveButton("aspectSelector", appState.aspect);
+        renderCanvas();
+      });
+
+      // --- TAB EDITAN ---
+      function syncEditUI() {
+        document.getElementById("rngSharpen").value = String(appState.sharpen);
+        document.getElementById("valSharpen").textContent = `${appState.sharpen}%`;
+
+        document.getElementById("rngBrightness").value = String(appState.brightness);
+        document.getElementById("valBrightness").textContent = `${appState.brightness}%`;
+
+        document.getElementById("rngContrast").value = String(appState.contrast);
+        document.getElementById("valContrast").textContent = `${appState.contrast}%`;
+
+        document.getElementById("rngSaturation").value = String(appState.saturation);
+        document.getElementById("valSaturation").textContent = `${appState.saturation}%`;
+
+        document.getElementById("rngVignette").value = String(appState.vignette);
+        document.getElementById("valVignette").textContent = `${appState.vignette}%`;
+
+        document.getElementById("activeModeBadge").textContent = appState.presetTag;
+      }
+
+      document.getElementById("hdPresetSelector").addEventListener("click", (e) => {
+        const btn = e.target.closest(".opt-btn");
+        if (!btn) return;
+        const mode = btn.dataset.val;
+        markActiveButton("hdPresetSelector", mode);
+
+        if (mode === "1080p") {
+          appState.presetTag = "HD 1080P";
+          appState.sharpen = 32;
+          appState.brightness = 102;
+          appState.contrast = 106;
+          appState.saturation = 106;
+          appState.vignette = 8;
+        } else if (mode === "2k") {
+          appState.presetTag = "2K SHARP";
+          appState.sharpen = 50;
+          appState.brightness = 103;
+          appState.contrast = 112;
+          appState.saturation = 112;
+          appState.vignette = 15;
+        } else if (mode === "4k") {
+          appState.presetTag = "4K ULTRA CLARITY";
+          appState.sharpen = 78;
+          appState.brightness = 105;
+          appState.contrast = 120;
+          appState.saturation = 118;
+          appState.vignette = 20;
+        }
+
+        syncEditUI();
+        renderCanvas();
+        notify(`Preset ${appState.presetTag} diterapkan.`);
+      });
+
+      document.getElementById("rngSharpen").addEventListener("input", (e) => {
+        appState.sharpen = Number(e.target.value);
+        document.getElementById("valSharpen").textContent = `${appState.sharpen}%`;
+        renderCanvas();
+      });
+
+      document.getElementById("rngBrightness").addEventListener("input", (e) => {
+        appState.brightness = Number(e.target.value);
+        document.getElementById("valBrightness").textContent = `${appState.brightness}%`;
+        renderCanvas();
+      });
+
+      document.getElementById("rngContrast").addEventListener("input", (e) => {
+        appState.contrast = Number(e.target.value);
+        document.getElementById("valContrast").textContent = `${appState.contrast}%`;
+        renderCanvas();
+      });
+
+      document.getElementById("rngSaturation").addEventListener("input", (e) => {
+        appState.saturation = Number(e.target.value);
+        document.getElementById("valSaturation").textContent = `${appState.saturation}%`;
+        renderCanvas();
+      });
+
+      document.getElementById("rngVignette").addEventListener("input", (e) => {
+        appState.vignette = Number(e.target.value);
+        document.getElementById("valVignette").textContent = `${appState.vignette}%`;
+        renderCanvas();
+      });
+
+      document.getElementById("btnResetEdit").addEventListener("click", () => {
+        appState.presetTag = "2K SHARP";
+        appState.sharpen = 50;
+        appState.brightness = 103;
+        appState.contrast = 112;
+        appState.saturation = 112;
+        appState.vignette = 15;
+        markActiveButton("hdPresetSelector", "2k");
+        syncEditUI();
+        renderCanvas();
+        notify("Pengaturan Editan direset ke 2K Sharp.");
+      });
+
+      // --- TAB POTRET ---
+      document.getElementById("portraitSelector").addEventListener("click", (e) => {
+        const btn = e.target.closest(".opt-btn");
+        if (!btn) return;
+        appState.portraitMode = btn.dataset.val;
+        markActiveButton("portraitSelector", appState.portraitMode);
+        renderCanvas();
+        notify(`Mode Potret: ${btn.textContent}`);
+      });
+
+      document.getElementById("rngPortraitIntensity").addEventListener("input", (e) => {
+        appState.portraitIntensity = Number(e.target.value);
+        document.getElementById("valPortraitIntensity").textContent = `${appState.portraitIntensity}%`;
+        renderCanvas();
+      });
+
+      // --- TAB LAINNYA ---
+      document.getElementById("scaleSelector").addEventListener("click", (e) => {
+        const btn = e.target.closest(".opt-btn");
+        if (!btn) return;
+        appState.scaleFactor = Number(btn.dataset.val);
+        markActiveButton("scaleSelector", btn.dataset.val);
+        renderCanvas();
+      });
+
+      document.getElementById("formatSelector").addEventListener("click", (e) => {
+        const btn = e.target.closest(".opt-btn");
+        if (!btn) return;
+        appState.exportFormat = btn.dataset.val;
+        markActiveButton("formatSelector", appState.exportFormat);
+      });
+
+      /* ======================================================================
+         13. EKSPOR & UNDUH HASIL HD (FOTO PNG/JPG & REKAM VIDEO WEBM)
+         ====================================================================== */
+      function triggerDownloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+
+      function exportHDResult() {
+        try {
+          // Jika media adalah video dan MediaRecorder didukung, tawarkan rekam clip WebM 4 detik atau snapshot jika tidak didukung
+          if (appState.mediaKind === "video" && typeof MediaRecorder !== "undefined" && canvasAfter.captureStream) {
+            if (appState.isRecordingVideo) {
+              notify("Sedang merekam video HD, mohon tunggu sebentar...");
+              return;
+            }
+
+            const mimeCandidates = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+            const supportedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m));
+
+            if (supportedMime) {
+              appState.isRecordingVideo = true;
+              document.getElementById("infoStatusLabel").textContent = "MEREKAM VIDEO HD...";
+              notify("Merekam video HD (4 detik) dari kanvas...");
+
+              if (videoEl.paused) {
+                videoEl.play().catch(() => {});
+                document.getElementById("btnVideoToggle").textContent = "Pause";
+              }
+
+              const stream = canvasAfter.captureStream(30);
+              const recorder = new MediaRecorder(stream, { mimeType: supportedMime });
+              const chunks = [];
+
+              recorder.ondataavailable = (ev) => {
+                if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+              };
+
+              recorder.onstop = () => {
+                appState.isRecordingVideo = false;
+                document.getElementById("infoStatusLabel").textContent = "SIAP / REAL-TIME";
+                const videoBlob = new Blob(chunks, { type: supportedMime });
+                const stamp = Date.now();
+                triggerDownloadBlob(videoBlob, `NGE-HD-IN_VIDEO_${stamp}.webm`);
+                notify("Video HD (.webm) berhasil diunduh!");
+              };
+
+              recorder.onerror = () => {
+                appState.isRecordingVideo = false;
+                document.getElementById("infoStatusLabel").textContent = "SIAP / REAL-TIME";
+                exportCanvasSnapshot();
+              };
+
+              recorder.start();
+              setTimeout(() => {
+                if (recorder.state !== "inactive") {
+                  recorder.stop();
+                }
+              }, 4000);
+              return;
+            }
+          }
+
+          exportCanvasSnapshot();
+        } catch (err) {
+          console.error("Export failed:", err);
+          appState.isRecordingVideo = false;
+          notify("Gagal mengekspor media. Pastikan browser mengizinkan unduhan.");
+        }
+      }
+
+      function exportCanvasSnapshot() {
+        renderCanvas();
+        const ext = appState.exportFormat === "image/jpeg" ? "jpg" : "png";
+        const quality = appState.exportFormat === "image/jpeg" ? 0.94 : undefined;
+
+        canvasAfter.toBlob(
+          (blob) => {
+            if (!blob) {
+              notify("Gagal mengonversi kanvas ke file gambar.");
+              return;
+            }
+            const stamp = Date.now();
+            triggerDownloadBlob(blob, `NGE-HD-IN_${appState.scaleFactor}x_${stamp}.${ext}`);
+            notify(`Berhasil mengunduh hasil HD (${canvasAfter.width}x${canvasAfter.height} .${ext})!`);
+          },
+          appState.exportFormat,
+          quality
+        );
+      }
+
+      document.getElementById("btnDownloadTop").addEventListener("click", exportHDResult);
+      document.getElementById("btnDownloadPanel").addEventListener("click", exportHDResult);
+
+      /* ======================================================================
+         14. RESET SEMUA & HAPUS MEDIA
+         ====================================================================== */
+      function resetAllSettings() {
+        appState.frame = "none";
+        appState.overlayText = "";
+        appState.overlayPos = "bottom";
+        appState.overlayColor = "#FFFFFF";
+        appState.aspect = "original";
+
+        appState.presetTag = "2K SHARP";
+        appState.sharpen = 50;
+        appState.brightness = 103;
+        appState.contrast = 112;
+        appState.saturation = 112;
+        appState.vignette = 15;
+
+        appState.portraitMode = "normal";
+        appState.portraitIntensity = 65;
+
+        appState.scaleFactor = 1.5;
+        appState.exportFormat = "image/png";
+
+        document.getElementById("overlayTextInput").value = "";
+        document.getElementById("overlayTextPos").value = "bottom";
+        document.querySelectorAll(".swatch-btn").forEach((s, idx) => {
+          s.classList.toggle("active", idx === 0);
+        });
+
+        markActiveButton("frameSelector", "none");
+        markActiveButton("aspectSelector", "original");
+        markActiveButton("hdPresetSelector", "2k");
+        markActiveButton("portraitSelector", "normal");
+        markActiveButton("scaleSelector", "1.5");
+        markActiveButton("formatSelector", "image/png");
+
+        document.getElementById("rngPortraitIntensity").value = "65";
+        document.getElementById("valPortraitIntensity").textContent = "65%";
+
+        syncEditUI();
+        setSplit(50);
+        renderCanvas();
+        notify("Semua pengaturan berhasil direset.");
+      }
+
+      document.getElementById("btnResetAll").addEventListener("click", resetAllSettings);
+
+      document.getElementById("btnClearMedia").addEventListener("click", () => {
+        if (currentBlobUrl) {
+          URL.revokeObjectURL(currentBlobUrl);
+          currentBlobUrl = null;
+        }
+        loadSampleMode();
+        notify("Media yang diunggah dihapus, kembali ke contoh lokal.");
+      });
+
+      /* ======================================================================
+         15. INISIALISASI WORKSTATION
+         ====================================================================== */
+      buildLocalSampleGraphic();
+      syncEditUI();
+      setSplit(50);
+      renderCanvas();
+    })();
+  </script>
+</body>
+</html>
+```
